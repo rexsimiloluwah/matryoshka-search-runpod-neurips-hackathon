@@ -1,0 +1,12 @@
+# torch comes with the Runpod PyTorch image
+sentence-transformers>=5.1
+transformers>=4.56,<5
+accelerate>=1.0
+datasets>=3.0
+gradio>=5.20,<6
+fastapi
+uvicorn
+httpx
+pyyaml
+matplotlib
+numpy

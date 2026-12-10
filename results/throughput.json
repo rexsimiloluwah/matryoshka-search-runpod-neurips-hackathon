@@ -1,0 +1,9 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "price_per_hr": 4.39,
+ "documents_per_sec": 1045.3,
+ "queries_per_sec": 5517.6,
+ "avg_document_tokens": 260.0,
+ "usd_per_million_documents": 1.167,
+ "usd_per_million_queries": 0.221
+}

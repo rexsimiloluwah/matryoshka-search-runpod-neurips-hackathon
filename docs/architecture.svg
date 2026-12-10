@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#f3f4f6"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#d1d5db" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="720" rx="20" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="30" y="44" font-size="22" font-weight="700" fill="#191919">Matryoshka Search: from paper to endpoint</text>
+  <text x="30" y="70" font-size="13.5" fill="#666666">Matryoshka Representation Learning (NeurIPS 2022) → fine-tune EmbeddingGemma → measure → serve, all on one Runpod GPU</text>
+
+  <!-- ============ Data ============ -->
+  <rect x="30" y="110" width="200" height="300" rx="14" fill="#f8fafc" stroke="#e5e7eb" stroke-width="1.5"/>
+  <!-- paper stack icon -->
+  <rect x="108" y="126" width="38" height="48" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <rect x="100" y="132" width="38" height="48" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <rect x="92" y="138" width="38" height="48" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+  <line x1="99" y1="150" x2="123" y2="150" stroke="#9ca3af" stroke-width="2"/>
+  <line x1="99" y1="158" x2="123" y2="158" stroke="#d1d5db" stroke-width="2"/>
+  <line x1="99" y1="166" x2="118" y2="166" stroke="#d1d5db" stroke-width="2"/>
+  <line x1="99" y1="174" x2="121" y2="174" stroke="#d1d5db" stroke-width="2"/>
+  <text x="130" y="214" font-size="16" font-weight="700" fill="#191919" text-anchor="middle">NeurIPS papers</text>
+  <text x="130" y="234" font-size="12" fill="#666666" text-anchor="middle">neurips.cc virtual site</text>
+
+  <rect x="45" y="252" width="170" height="38" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="58" y="276" font-size="13" fill="#191919"><tspan font-weight="700">2024</tspan> · 4,537 → train</text>
+  <rect x="45" y="300" width="170" height="38" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="58" y="324" font-size="13" fill="#191919"><tspan font-weight="700">2025</tspan> · 5,857 → test</text>
+  <rect x="45" y="348" width="170" height="38" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="58" y="372" font-size="13" fill="#191919"><tspan font-weight="700">2026</tspan> · 9,109 → demo</text>
+
+  <line x1="232" y1="270" x2="266" y2="270" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ============ Runpod pod ============ -->
+  <rect x="270" y="96" width="630" height="470" rx="18" fill="#f5f3ff" stroke="#6366f1" stroke-width="1.8"/>
+  <text x="290" y="126" font-size="12.5" font-weight="700" fill="#4f46e5" letter-spacing="1">RUNPOD POD</text>
+  <text x="388" y="126" font-size="13" fill="#4b5563">NVIDIA H100 80GB · Secure Cloud · EU-FR-1 · $4.39/hr</text>
+
+  <!-- 1. Fine-tune -->
+  <rect x="288" y="145" width="196" height="250" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="302" y="172" font-size="15" font-weight="700" fill="#191919">① Fine-tune</text>
+  <text x="302" y="190" font-size="12" fill="#666666">EmbeddingGemma-300M</text>
+  <rect x="302" y="203" width="168" height="52" rx="8" fill="#fff3ec" stroke="#f47230" stroke-width="1.5"/>
+  <text x="314" y="224" font-size="13" font-weight="700" fill="#191919">Standard loss</text>
+  <text x="314" y="243" font-size="12" fill="#4b5563">contrastive at 768</text>
+  <rect x="302" y="265" width="168" height="98" rx="8" fill="#eaf3fd" stroke="#257de0" stroke-width="1.5"/>
+  <text x="314" y="286" font-size="13" font-weight="700" fill="#191919">Matryoshka loss</text>
+  <text x="314" y="303" font-size="11.5" fill="#4b5563">same loss on every prefix</text>
+  <!-- nested prefixes -->
+  <rect x="314" y="313" width="144" height="30" rx="4" fill="#257de0" fill-opacity="0.15"/>
+  <rect x="314" y="316" width="96" height="24" rx="4" fill="#257de0" fill-opacity="0.25"/>
+  <rect x="314" y="319" width="48" height="18" rx="3" fill="#257de0" fill-opacity="0.4"/>
+  <rect x="314" y="322" width="24" height="12" rx="2" fill="#257de0" fill-opacity="0.6"/>
+  <rect x="314" y="324" width="12" height="8" rx="1.5" fill="#257de0" fill-opacity="0.8"/>
+  <rect x="314" y="325.5" width="6" height="5" rx="1" fill="#1d4ed8"/>
+  <text x="314" y="357" font-size="10.5" fill="#4b5563">768 · 512 · 256 · 128 · 64 · 32</text>
+  <text x="302" y="384" font-size="11.5" fill="#666666">2 losses × 3 seeds · 81 s each</text>
+
+  <line x1="485" y1="270" x2="502" y2="270" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2. Evaluate -->
+  <rect x="504" y="145" width="184" height="250" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="518" y="172" font-size="15" font-weight="700" fill="#191919">② Evaluate</text>
+  <text x="518" y="190" font-size="12" fill="#666666">NeurIPS 2025, never seen</text>
+  <g font-size="12.5" fill="#191919">
+    <circle cx="522" cy="216" r="2.5" fill="#6366f1"/><text x="530" y="220">title → abstract search</text>
+    <circle cx="522" cy="242" r="2.5" fill="#6366f1"/><text x="530" y="246">5,857 queries</text>
+    <circle cx="522" cy="268" r="2.5" fill="#6366f1"/><text x="530" y="272">6 sizes: 768 … 32</text>
+    <circle cx="522" cy="294" r="2.5" fill="#6366f1"/><text x="530" y="298">float32 · int8 · binary</text>
+    <circle cx="522" cy="320" r="2.5" fill="#6366f1"/><text x="530" y="324">adaptive retrieval (§4.3)</text>
+    <circle cx="522" cy="346" r="2.5" fill="#6366f1"/><text x="530" y="350">NanoBEIR general check</text>
+  </g>
+  <text x="518" y="384" font-size="11.5" fill="#666666">7 models × 24 settings</text>
+
+  <line x1="689" y1="270" x2="706" y2="270" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 3. Serve -->
+  <rect x="708" y="145" width="176" height="250" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="722" y="172" font-size="15" font-weight="700" fill="#191919">③ Serve</text>
+  <text x="722" y="190" font-size="12" fill="#666666">FastAPI + Gradio · :7860</text>
+  <g font-size="12.5">
+    <rect x="722" y="203" width="148" height="30" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="734" y="223" font-family="Menlo, Consolas, monospace" fill="#3730a3">GET  /search</text>
+    <rect x="722" y="241" width="148" height="30" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="734" y="261" font-family="Menlo, Consolas, monospace" fill="#3730a3">POST /embed</text>
+    <rect x="722" y="279" width="148" height="30" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="734" y="299" font-family="Menlo, Consolas, monospace" fill="#3730a3">GET  /health</text>
+    <rect x="722" y="317" width="148" height="30" rx="8" fill="#4f46e5"/>
+    <text x="734" y="337" fill="#ffffff" font-weight="600">/  paper finder demo</text>
+  </g>
+  <text x="722" y="384" font-size="11.5" fill="#666666">14,967 papers · ~7 GB GPU</text>
+
+  <!-- GPU ledger -->
+  <rect x="288" y="412" width="596" height="136" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="304" y="438" font-size="14" font-weight="700" fill="#191919">GPU ledger</text>
+  <text x="390" y="438" font-size="12" fill="#666666">every stage times itself and is priced at the pod's hourly rate</text>
+  <!-- stages in proportion to minutes (26.5 min = 564 px) -->
+  <rect x="304" y="452" width="172" height="24" rx="4" fill="#4f46e5"/>
+  <rect x="478" y="452" width="119" height="24" rx="4" fill="#818cf8"/>
+  <rect x="599" y="452" width="23" height="24" rx="4" fill="#c7d2fe"/>
+  <rect x="624" y="452" width="244" height="24" rx="4" fill="url(#hatch)" stroke="#d1d5db"/>
+  <text x="304" y="494" font-size="11.5" fill="#4b5563">train 8.1 min</text>
+  <text x="478" y="494" font-size="11.5" fill="#4b5563">evaluate 5.6 min</text>
+  <text x="624" y="494" font-size="11.5" fill="#4b5563">first attempt, discarded: 11.7 min</text>
+  <text x="304" y="526" font-size="13" fill="#191919"><tspan font-weight="700">26.5 GPU-min · 0.442 GPU-h · $1.94</tspan><tspan fill="#666666">   ·   embedding: 1,045 abstracts/s → $1.17 per 1M</tspan></text>
+
+  <!-- ============ Outputs ============ -->
+  <line x1="902" y1="168" x2="936" y2="168" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="902" y1="300" x2="936" y2="300" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="902" y1="448" x2="936" y2="448" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Results -->
+  <rect x="940" y="110" width="230" height="116" rx="14" fill="#f8fafc" stroke="#e5e7eb" stroke-width="1.5"/>
+  <rect x="958" y="150" width="8" height="22" rx="2" fill="#00b894"/>
+  <rect x="970" y="138" width="8" height="34" rx="2" fill="#f47230"/>
+  <rect x="982" y="130" width="8" height="42" rx="2" fill="#257de0"/>
+  <line x1="954" y1="173" x2="996" y2="173" stroke="#c2c2c2" stroke-width="1.5"/>
+  <text x="1008" y="146" font-size="15" font-weight="700" fill="#191919">Results</text>
+  <text x="1008" y="166" font-size="12" fill="#4b5563">4 plots · tables</text>
+  <text x="958" y="198" font-size="12" fill="#4b5563">raw runs + GPU ledger</text>
+  <text x="958" y="215" font-size="12" fill="#4b5563">→ this README</text>
+
+  <!-- Hugging Face -->
+  <rect x="940" y="244" width="230" height="116" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="958" y="272" font-size="15" font-weight="700" fill="#191919">Hugging Face Hub</text>
+  <text x="958" y="294" font-size="11" font-family="Menlo, Consolas, monospace" fill="#4b5563">Similoluwa/embeddinggemma-</text>
+  <text x="958" y="310" font-size="11" font-family="Menlo, Consolas, monospace" fill="#4b5563">300m-matryoshka-neurips</text>
+  <text x="958" y="338" font-size="12" fill="#666666">public · Gemma licence</text>
+
+  <!-- Users -->
+  <rect x="940" y="378" width="230" height="170" rx="14" fill="#f8fafc" stroke="#e5e7eb" stroke-width="1.5"/>
+  <!-- laptop icon -->
+  <rect x="962" y="396" width="44" height="28" rx="3" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+  <rect x="967" y="401" width="34" height="18" rx="1" fill="#e0e7ff"/>
+  <path d="M955,428 L1013,428 L1008,434 L960,434 z" fill="#9ca3af"/>
+  <text x="1022" y="408" font-size="15" font-weight="700" fill="#191919">Anyone</text>
+  <text x="1022" y="426" font-size="12" fill="#666666">via the pod proxy</text>
+  <text x="958" y="458" font-size="12.5" fill="#191919">browser → paper finder</text>
+  <text x="958" y="480" font-size="12.5" fill="#191919">curl → /search, /embed</text>
+  <text x="958" y="508" font-size="11" font-family="Menlo, Consolas, monospace" fill="#4b5563">sjs4nclkd6xbvr-7860</text>
+  <text x="958" y="524" font-size="11" font-family="Menlo, Consolas, monospace" fill="#4b5563">.proxy.runpod.net</text>
+
+  <!-- ============ The paper in one picture ============ -->
+  <line x1="30" y1="590" x2="1170" y2="590" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="30" y="616" font-size="12.5" font-weight="700" fill="#4f46e5" letter-spacing="1">THE PAPER IN ONE PICTURE</text>
+
+  <!-- nested embedding prefixes, widths proportional to size -->
+  <rect x="30" y="632" width="384" height="48" rx="6" fill="#257de0" fill-opacity="0.12"/>
+  <rect x="30" y="636" width="256" height="40" rx="6" fill="#257de0" fill-opacity="0.2"/>
+  <rect x="30" y="640" width="128" height="32" rx="5" fill="#257de0" fill-opacity="0.32"/>
+  <rect x="30" y="644" width="64" height="24" rx="4" fill="#257de0" fill-opacity="0.5"/>
+  <rect x="30" y="648" width="32" height="16" rx="3" fill="#257de0" fill-opacity="0.72"/>
+  <rect x="30" y="651" width="16" height="10" rx="2" fill="#1d4ed8"/>
+  <text x="408" y="661" font-size="11.5" fill="#4b5563" text-anchor="end">768</text>
+  <text x="280" y="661" font-size="11.5" fill="#4b5563" text-anchor="end">512</text>
+  <text x="152" y="661" font-size="11.5" fill="#4b5563" text-anchor="end">256</text>
+  <text x="88" y="661" font-size="11" fill="#191919" text-anchor="end">128</text>
+  <text x="30" y="700" font-size="12" fill="#666666">one embedding; every prefix (… 64, 32) is an embedding too</text>
+
+  <!-- the loss -->
+  <text x="450" y="648" font-size="14.5" font-family="Menlo, Consolas, monospace" fill="#191919">L = Σ_d contrastive(q[:d], doc[:d])</text>
+  <text x="450" y="672" font-size="13" font-family="Menlo, Consolas, monospace" fill="#4b5563">d ∈ {768, 512, 256, 128, 64, 32}</text>
+  <text x="450" y="698" font-size="12" fill="#666666">same model, data and steps; only the sizes differ</text>
+
+  <!-- the result at 32 numbers -->
+  <text x="830" y="616" font-size="13" font-weight="700" fill="#191919">At 32 numbers (24× smaller), nDCG@10</text>
+  <text x="830" y="643" font-size="12" fill="#191919">Matryoshka</text>
+  <rect x="915" y="632" width="190.5" height="14" rx="3" fill="#257de0"/>
+  <text x="1111" y="644" font-size="12" font-weight="700" fill="#191919">0.866</text>
+  <text x="830" y="667" font-size="12" fill="#191919">Standard</text>
+  <rect x="915" y="656" width="173.8" height="14" rx="3" fill="#f47230"/>
+  <text x="1094" y="668" font-size="12" fill="#191919">0.790</text>
+  <text x="830" y="691" font-size="12" fill="#191919">No fine-tune</text>
+  <rect x="915" y="680" width="90.2" height="14" rx="3" fill="#00b894"/>
+  <text x="1011" y="692" font-size="12" fill="#191919">0.410</text>
+</svg>

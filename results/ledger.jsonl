@@ -1,0 +1,27 @@
+{"stage": "download papers", "started": "2026-12-09T20:42:57+00:00", "seconds": 57.9, "gpu_hours": 0.0161, "cost_usd": 0.0707, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "evaluate base", "started": "2026-12-09T20:44:18+00:00", "seconds": 122.3, "gpu_hours": 0.03398, "cost_usd": 0.1492, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "discarded train matryoshka-s0", "started": "2026-12-09T20:46:27+00:00", "seconds": 81.6, "gpu_hours": 0.02266, "cost_usd": 0.0995, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "discarded evaluate matryoshka-s0", "started": "2026-12-09T20:47:49+00:00", "seconds": 96.5, "gpu_hours": 0.0268, "cost_usd": 0.1176, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "discarded train standard-s0", "started": "2026-12-09T20:49:35+00:00", "seconds": 80.8, "gpu_hours": 0.02245, "cost_usd": 0.0986, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "discarded evaluate standard-s0", "started": "2026-12-09T20:50:55+00:00", "seconds": 92.5, "gpu_hours": 0.02569, "cost_usd": 0.1128, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "discarded train matryoshka-s1", "started": "2026-12-09T20:52:37+00:00", "seconds": 80.4, "gpu_hours": 0.02233, "cost_usd": 0.098, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "discarded evaluate matryoshka-s1", "started": "2026-12-09T20:53:58+00:00", "seconds": 7.3, "gpu_hours": 0.00203, "cost_usd": 0.0089, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "discarded train standard-s1", "started": "2026-12-09T20:54:12+00:00", "seconds": 80.2, "gpu_hours": 0.02229, "cost_usd": 0.0979, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "discarded evaluate standard-s1", "started": "2026-12-09T20:55:33+00:00", "seconds": 7.3, "gpu_hours": 0.00203, "cost_usd": 0.0089, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "discarded train matryoshka-s2", "started": "2026-12-09T20:55:46+00:00", "seconds": 80.6, "gpu_hours": 0.02239, "cost_usd": 0.0983, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "discarded evaluate matryoshka-s2", "started": "2026-12-09T20:57:07+00:00", "seconds": 7.3, "gpu_hours": 0.00203, "cost_usd": 0.0089, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "discarded train standard-s2", "started": "2026-12-09T20:57:20+00:00", "seconds": 80.9, "gpu_hours": 0.02248, "cost_usd": 0.0987, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "discarded evaluate standard-s2", "started": "2026-12-09T20:58:41+00:00", "seconds": 7.3, "gpu_hours": 0.00203, "cost_usd": 0.0089, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "throughput benchmark", "started": "2026-12-09T20:59:03+00:00", "seconds": 7.4, "gpu_hours": 0.00206, "cost_usd": 0.009, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "train matryoshka-s0", "started": "2026-12-09T21:02:39+00:00", "seconds": 80.9, "gpu_hours": 0.02246, "cost_usd": 0.0986, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "evaluate matryoshka-s0", "started": "2026-12-09T21:04:00+00:00", "seconds": 91.6, "gpu_hours": 0.02545, "cost_usd": 0.1117, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "train standard-s0", "started": "2026-12-09T21:05:41+00:00", "seconds": 80.9, "gpu_hours": 0.02248, "cost_usd": 0.0987, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "evaluate standard-s0", "started": "2026-12-09T21:07:02+00:00", "seconds": 92.3, "gpu_hours": 0.02564, "cost_usd": 0.1126, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "train matryoshka-s1", "started": "2026-12-09T21:08:45+00:00", "seconds": 81.3, "gpu_hours": 0.02258, "cost_usd": 0.0991, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "evaluate matryoshka-s1", "started": "2026-12-09T21:10:06+00:00", "seconds": 7.3, "gpu_hours": 0.00203, "cost_usd": 0.0089, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "train standard-s1", "started": "2026-12-09T21:10:20+00:00", "seconds": 80.4, "gpu_hours": 0.02233, "cost_usd": 0.098, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "evaluate standard-s1", "started": "2026-12-09T21:11:40+00:00", "seconds": 7.4, "gpu_hours": 0.00205, "cost_usd": 0.009, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "train matryoshka-s2", "started": "2026-12-09T21:11:54+00:00", "seconds": 81.3, "gpu_hours": 0.0226, "cost_usd": 0.0992, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "evaluate matryoshka-s2", "started": "2026-12-09T21:13:15+00:00", "seconds": 7.4, "gpu_hours": 0.00205, "cost_usd": 0.009, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "train standard-s2", "started": "2026-12-09T21:13:29+00:00", "seconds": 81.5, "gpu_hours": 0.02264, "cost_usd": 0.0994, "gpu": "NVIDIA H100 80GB HBM3"}
+{"stage": "evaluate standard-s2", "started": "2026-12-09T21:14:51+00:00", "seconds": 7.3, "gpu_hours": 0.00204, "cost_usd": 0.0089, "gpu": "NVIDIA H100 80GB HBM3"}

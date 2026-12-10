@@ -1,0 +1,52 @@
+# Matryoshka Search: one config for data, training, evaluation and serving
+
+model:
+  id: google/embeddinggemma-300m
+  # EmbeddingGemma's own retrieval prompts
+  query_prompt: "task: search result | query: "
+  document_prompt: "title: {title} | text: "
+  max_seq_length: 384
+
+data:
+  url: https://neurips.cc/static/virtual/data/neurips-{year}-orals-posters.json
+  train_year: 2024        # fine-tune on last-but-one year's papers
+  test_year: 2025         # test on the next year's papers (never seen)
+  demo_years: [2026, 2025]
+  min_abstract_chars: 200
+
+matryoshka:
+  # Nested sizes for the Matryoshka loss. EmbeddingGemma was trained down
+  # to 128; 64 and 32 are new sizes we teach it.
+  dims: [768, 512, 256, 128, 64, 32]
+  base_dims: [768, 512, 256, 128]
+
+train:
+  seeds: [0, 1, 2]
+  epochs: 3
+  batch_size: 128
+  learning_rate: 2.0e-5
+  warmup_ratio: 0.1
+  scale: 20.0             # inverse temperature of the contrastive loss
+
+evaluate:
+  precisions: [float32, int8, binary]
+  shortlist: 100          # adaptive retrieval re-ranks this many at 768
+  adaptive_dims: [32, 64, 128]
+  nanobeir: [scifact, scidocs, nfcorpus]
+  nanobeir_dims: [768, 256, 128, 64, 32]
+
+runpod:
+  pod_id: sjs4nclkd6xbvr
+  gpu: NVIDIA H100 80GB HBM3
+  cloud: SECURE
+  data_center: EU-FR-1
+  price_per_hr: 4.39      # from the Runpod create-pod response
+  image: runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404
+  port: 7860
+
+paths:
+  data: data
+  models: models
+  index: index
+  results: results
+  plots: docs/plots
